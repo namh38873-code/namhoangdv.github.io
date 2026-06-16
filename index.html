@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAM HOÀNG DV - HỆ THỐNG CHECK GIÁ TỰ ĐỘNG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #0a0d14;
+            --bg-card: #131924;
+            --border-color: #1e2736;
+            --accent-orange: #ff9f00;
+            --btn-zalo: #0066ff;
+            --btn-mess: #ff5722;
+            --text-gray: #7d8b9b;
+            --max-web-width: 600px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: #ffffff;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #0f141f;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: var(--max-web-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .header-title h1 {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title p {
+            font-size: 10px;
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .menu-icon {
+            font-size: 22px;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* SECTION NỀN TRANG */
+        .app-section {
+            display: none;
+        }
+        
+        .app-section.active {
+            display: block;
+        }
+
+        .main-title-section {
+            text-align: center;
+            margin: 22px auto 16px auto;
+            max-width: var(--max-web-width);
+            padding: 0 16px;
+        }
+
+        .main-title-section h2 {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .main-title-section p {
+            font-size: 12px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* SEARCH BOX & NÚT CHUYỂN ĐỔI BỐ CỤC */
+        .search-area {
+            max-width: var(--max-web-width);
+            margin: 0 auto 16px auto;
+            padding: 0 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: #121824;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px 12px 46px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-orange);
+        }
+
+        /* Nút đổi layout */
+        .toggle-layout-btn {
+            background-color: #121824;
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .toggle-layout-btn:hover, .toggle-layout-btn.active {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        /* TABS PHÂN LOẠI */
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            max-width: var(--max-web-width);
+            margin: 0 auto 16px auto;
+            padding: 0 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background-color: #121824;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 11px 5px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-orange);
+            border-color: var(--accent-orange);
+            color: #000000;
+        }
+
+        /* LAYOUT DANH SÁCH SẢN PHẨM (MẶC ĐỊNH: 1 CỘT DỌC) */
+        .list-container {
+            max-width: var(--max-web-width);
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        /* Badge khuyến mãi */
+        .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: #00cc66;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        /* Khung chứa ảnh */
+        .img-box {
+            width: 110px;
+            height: 62px;
+            flex-shrink: 0;
+            background-color: #0f141f;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #1c2535;
+            transition: all 0.2s ease;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Thông tin chữ */
+        .card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #e2e8f0;
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--accent-orange);
+        }
+
+        /* Khu vực nút bấm */
+        .card-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .btn-link {
+            padding: 6px 0;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .btn-zalo-card { background-color: var(--btn-zalo); }
+        .btn-mess-card { background-color: var(--btn-mess); }
+
+
+        /* ====================================================
+           CẤU HÌNH BỐ CỤC 2 CỘT KHI KÍCH HOẠT CLASS .grid-mode
+           ==================================================== */
+        .list-container.grid-mode {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .list-container.grid-mode .card {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 8px;
+        }
+
+        .list-container.grid-mode .img-box {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            margin-bottom: 4px;
+        }
+
+        .list-container.grid-mode .card-info {
+            text-align: left;
+            margin-bottom: 8px;
+            padding: 2px;
+        }
+
+        .list-container.grid-mode .card-name {
+            font-size: 12.5px;
+            height: 34px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .list-container.grid-mode .card-sub {
+            font-size: 10.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-container.grid-mode .card-price {
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .list-container.grid-mode .card-btns {
+            flex-direction: row;
+            width: 100%;
+            gap: 6px;
+        }
+
+        .list-container.grid-mode .btn-link {
+            flex: 1;
+            padding: 7px 0;
+            font-size: 10px;
+        }
+
+        .list-container.grid-mode .badge {
+            top: 12px;
+            left: 12px;
+        }
+
+
+        /* MỤC KHUYẾN MÃI, LIÊN HỆ & HƯỚNG DẪN */
+        .section-heading {
+            max-width: var(--max-web-width);
+            margin: 22px auto 16px auto;
+            padding: 0 16px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 8px;
+        }
+
+        .promo-container, .contact-container, .guide-container, .feedback-container {
+            max-width: var(--max-web-width);
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .promo-banner {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .info-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .info-box h3 {
+            font-size: 13px;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        .info-box ul { list-style: none; }
+
+        .info-box li {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .info-box li::before {
+            content: "✓";
+            color: #00cc66;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .info-box li.alert-note::before { content: "📌"; }
+        .info-box li.alert-note { color: var(--accent-orange); font-weight: bold; }
+
+        .contact-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px 15px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .contact-box h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .contact-box p {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .big-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .big-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .big-zalo { background-color: #0055dd; }
+        .big-mess { background-color: #18233c; border: 1px solid #2d3d5a; }
+
+        /* GIAO DIỆN HƯỚNG DẪN CÁCH NẠP THEO BƯỚC */
+        .guide-step {
+            display: flex;
+            gap: 15px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent-orange);
+            color: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .step-content p {
+            font-size: 12px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* FORM GỬI GÓP Ý */
+        .feedback-form {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background-color: #0f141f;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            color: #ffffff;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 2px rgba(255, 159, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-error {
+            color: #ff6b6b;
+            font-size: 11px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-success {
+            background-color: #00cc66;
+            color: #000000;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent-orange);
+            border: none;
+            border-radius: 6px;
+            color: #000000;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: #ffb84d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 159, 0, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-submit i {
+            font-size: 15px;
+        }
+
+        /* NÚT CUỘN TRANG CỐ ĐỊNH (LÊN / XUỐNG) */
+        .scroll-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 999;
+        }
+
+        .scroll-btn {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(19, 25, 36, 0.9);
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: all 0.2s;
+        }
+
+        .scroll-btn:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+            transform: scale(1.05);
+        }
+
+        /* SIDEBAR MENU */
+        .menu-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 260px;
+            height: 100%;
+            background-color: #0f141f;
+            z-index: 10000;
+            transition: right 0.3s ease;
+            padding: 20px 15px;
+            border-left: 1px solid var(--border-color);
+            overflow-y: auto;
+        }
+
+        .menu-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .drawer-header h4 {
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .drawer-close {
+            font-size: 20px;
+            color: var(--text-gray);
+            cursor: pointer;
+        }
+
+        .drawer-menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .drawer-item {
+            background-color: #161d2b;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 14px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .drawer-item.active {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .drawer-item i {
+            font-size: 14px;
+            width: 18px;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            z-index: 9999;
+        }
+
+        #no-match {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 13px;
+            padding: 25px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <div class="menu-drawer" id="sidebar">
+        <div class="drawer-header">
+            <h4>NAM HOÀNG DV</h4>
+            <i class="fa-solid fa-xmark drawer-close" onclick="closeMenu()"></i>
+        </div>
+        <div class="drawer-menu-list">
+            <div class="drawer-item active" id="menu-check-gia" onclick="switchSection('check-gia')">
+                <i class="fa-solid fa-magnifying-glass"></i> Tra Cứu (Check Giá)
+            </div>
+            <div class="drawer-item" id="menu-huong-dan" onclick="switchSection('huong-dan')">
+                <i class="fa-solid fa-circle-info"></i> Hướng Dẫn Cách Nạp
+            </div>
+            <div class="drawer-item" id="menu-khuyen-mai" onclick="switchSection('khuyen-mai')">
+                <i class="fa-solid fa-gift"></i> Chương Trình Khuyến Mãi
+            </div>
+            <div class="drawer-item" id="menu-lien-he" onclick="switchSection('lien-he')">
+                <i class="fa-solid fa-address-book"></i> Thông Tin Liên Hệ
+            </div>
+            <div class="drawer-item" id="menu-gop-y" onclick="switchSection('gop-y')">
+                <i class="fa-solid fa-comments"></i> Góp Ý & Hỗ Trợ
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-controls">
+        <div class="scroll-btn" onclick="scrollToTop()" title="Cuộn lên đầu trang">
+            <i class="fa-solid fa-arrow-up"></i>
+        </div>
+        <div class="scroll-btn" onclick="scrollToBottom()" title="Cuộn xuống cuối trang">
+            <i class="fa-solid fa-arrow-down"></i>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <div class="avatar">NH</div>
+                <div class="header-title">
+                    <h1>NAM HOÀNG DV</h1>
+                    <p>HỆ THỐNG CHECK GIÁ TỰ ĐỘNG</p>
+                </div>
+            </div>
+            <div class="menu-icon" onclick="openMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div id="section-check-gia" class="app-section active">
+        <div class="main-title-section">
+            <h2>HỆ THỐNG CHECK GIÁ GÓI NẠP</h2>
+            <p>Nhập tên gói nạp, số kim cương hoặc vật phẩm để check giá tự động</p>
+        </div>
+
+        <div class="search-area">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchBox" class="search-input" placeholder="Gõ từ khóa cần check (Ví dụ: 6600, tuần, thẻ,...)">
+            </div>
+            <button class="toggle-layout-btn" id="layoutBtn" onclick="toggleLayout()" title="Đổi bố cục hiển thị">
+                <i class="fa-solid fa-table-cells-large"></i>
+            </button>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">
+                <i class="fa-solid fa-star"></i> TẤT CẢ GÓI
+            </button>
+            <button class="tab-btn" id="tab-uudai" onclick="filterTab('uudai')">
+                <i class="fa-solid fa-gift"></i> GÓI ƯU ĐÃI
+            </button>
+            <button class="tab-btn" id="tab-kc" onclick="filterTab('kc')">
+                <i class="fa-solid fa-gem"></i> KIM CƯƠNG
+            </button>
+        </div>
+
+        <div class="list-container" id="productGrid">
+            
+            <div class="card" data-type="uudai" data-keywords="gói outfit pack value pack">
+                <div class="img-box"><img src="https://i.ibb.co/QvjNWLn1/outfitpack-edit-602932448149322.jpg" alt="Outfit Pack"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói OUTFIT PACK</div>
+                    <div class="card-sub">Value Outfit Pack</div>
+                    <div class="card-price">30.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="uudai" data-keywords="gói growth fund quỹ trưởng thành">
+                <div class="img-box"><img src="https://i.ibb.co/bjpvW1dF/GROWTH-FUND-edit-602853630213050.jpg" alt="Growth Fund"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói GROWTH FUND</div>
+                    <div class="card-sub">Growth Fund</div>
+                    <div class="card-price">185.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="uudai" data-keywords="gói xe dành cho người mới raching master orange car pack">
+                <div class="img-box"><img src="https://i.ibb.co/gZ3yFbc2/goinguoimoi-edit-602830326886809.jpg" alt="Gói xe người mới"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói xe cho người mới</div>
+                    <div class="card-sub">Orange car pack</div>
+                    <div class="card-price">15.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="uudai" data-keywords="gói mp bundle">
+                <div class="img-box"><img src="https://i.ibb.co/VcQ4XrRf/MPBUNDLE-edit-602883789978090.jpg" alt="MP Bundle"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói MP BUNDLE</div>
+                    <div class="card-sub">MP MP Bundle</div>
+                    <div class="card-price">700.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="uudai" data-keywords="thẻ tháng monthly card">
+                <div class="badge">+5% KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/GfVMd6Y1/thethang-edit-602914147350162.jpg" alt="Thẻ tháng"></div>
+                <div class="card-info">
+                    <div class="card-name">Thẻ tháng (Monthly)</div>
+                    <div class="card-sub">Monthly Card</div>
+                    <div class="card-price">70.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="uudai" data-keywords="thẻ tuần weekly card">
+                <div class="badge">+5% KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/m5WZgnsN/thetuan-edit-602899645333032.jpg" alt="Thẻ tuần"></div>
+                <div class="card-info">
+                    <div class="card-name">Thẻ tuần (Weekly)</div>
+                    <div class="card-sub">Weekly Card</div>
+                    <div class="card-price">30.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 6600 + 330 kc kim cương">
+                <div class="badge">+330 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 6600 +330 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">2.400.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 3400 + 170 kc kim cương">
+                <div class="badge">+170 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 3400 +170 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">1.250.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 2100 + 105 kc kim cương">
+                <div class="badge">+105 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 2100 +105 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">785.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 1400 + 70 kc kim cương">
+                <div class="badge">+70 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 1400 +70 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">530.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 1000 + 50 kc kim cương">
+                <div class="badge">+50 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 1000 +50 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">390.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 350 + 18 kc kim cương">
+                <div class="badge">+18 KC</div>
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 350 +18 KC</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">140.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 210 kim cương">
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 210 Kim Cương</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">90.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 140 kim cương">
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 140 Kim Cương</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">60.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div class="card" data-type="kc" data-keywords="gói 70 kim cương">
+                <div class="img-box"><img src="https://i.ibb.co/wNgvMh3M/kimcuong.jpg" alt="Kim Cương"></div>
+                <div class="card-info">
+                    <div class="card-name">Gói 70 Kim Cương</div>
+                    <div class="card-sub">Server: SEA / </div>
+                    <div class="card-price">30.000đ</div>
+                </div>
+                <div class="card-btns">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="btn-link btn-zalo-card"><i class="fa-solid fa-comment"></i> ZALO</a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="btn-link btn-mess-card"><i class="fa-brands fa-facebook-messenger"></i> MESS</a>
+                </div>
+            </div>
+
+            <div id="no-match">Không tìm thấy gói nạp nào trùng khớp!</div>
+        </div>
+    </div>
+
+    <div id="section-huong-dan" class="app-section">
+        <div class="section-heading">Hướng Dẫn Quy Trình Giao Dịch</div>
+        <div class="guide-container">
+            <div class="guide-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Tìm kiếm gói cần nạp</h3>
+                    <p>Sử dụng thanh tìm kiếm thông minh tại trang chủ hoặc lọc theo Tab phân loại để chọn đúng gói nạp hoặc số lượng Kim Cương bạn mong muốn.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Nhấn vào nút Zalo hoặc Messenger</h3>
+                    <p>Ngay tại gói nạp đã chọn, bấm vào nút liên hệ tương ứng để hệ thống chuyển hướng tự động sang kênh hỗ trợ của Admin.</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Gửi tin nhắn hỗ trợ</h3>
+                    <p>Sau khi chuyển hướng thành công sang ứng dụng, vui lòng gửi tin nhắn kèm tên gói nạp mong muốn để được Admin tư vấn và hoàn tất đơn nạp siêu tốc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-khuyen-mai" class="app-section">
+        <div class="section-heading">Chương Trình Khuyến Mãi</div>
+        <div class="promo-container">
+            <img src="https://i.ibb.co/KxCs5r4J/t-i-xu-ng-1.jpg" class="promo-banner" alt="Banner Khuyến Mãi">
+            
+            <div class="info-box">
+                <h3>1. GIỚI THIỆU BẠN BÈ – NHẬN ƯU ĐÃI NHÂN ĐÔI</h3>
+                <ul>
+                    <li><strong>Mời 1 người bạn:</strong> Nhận ngay Mã giảm giá 5% cho 1 đơn hàng tiếp theo.</li>
+                    <li><strong>Mời đủ 3 người bạn:</strong> Nhận ngay Mã giảm giá 10% cho 1 đơn hàng tiếp theo.</li>
+                    <li class="alert-note">📌 Lưu ý thể lệ:</li>
+                    <li>Mỗi mã giảm giá chỉ áp dụng cho duy nhất 1 đơn hàng.</li>
+                    <li>Không hỗ trợ cộng dồn phần trăm giảm giá vào cùng một đơn.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>2. TÍCH LŨY ĐƠN HÀNG – TRI ÂN KHÁCH QUEN</h3>
+                <ul>
+                    <li><strong>Điều kiện:</strong> Khi bạn hoàn thành đủ 3 đơn nạp với tổng giá trị từ 1.000.000đ trở lên.</li>
+                    <li><strong>Phần thưởng:</strong> Nhận ngay Mã giảm giá 5% cho đơn hàng tiếp theo.</li>
+                    <li class="alert-note">📌 Điều kiện áp dụng mã:</li>
+                    <li>Mã giảm giá áp dụng cho đơn hàng có giá trị từ 140.000đ đến 1.500.000đ.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-lien-he" class="app-section">
+        <div class="section-heading">Thông Tin Liên Hệ</div>
+        <div class="contact-container">
+            <div class="contact-box">
+                <h3>Kênh Hỗ Trợ Đặt Hàng Chính Thức</h3>
+                <p>Vui lòng quét mã QR Zalo hoặc chat trực tiếp qua Messenger của Admin để hoàn tất thủ tục giao dịch 24/7 siêu tốc.</p>
+                <div class="contact-buttons">
+                    <a href="https://zaloapp.com/qr/p/62q5xvmf1xxf?src=qr" target="_blank" class="big-btn big-zalo">
+                        <i class="fa-solid fa-qrcode"></i> Contact Zalo Admin
+                    </a>
+                    <a href="https://m.me/namh38873aa" target="_blank" class="big-btn big-mess">
+                        <i class="fa-brands fa-facebook-messenger"></i> Contact Facebook Messenger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-gop-y" class="app-section">
+        <div class="section-heading">Góp Ý & Hỗ Trợ</div>
+        <div class="feedback-container">
+            <div class="feedback-form">
+                <div class="form-success" id="successMessage">
+                    <i class="fa-solid fa-check-circle"></i> Cảm ơn bạn! Góp ý của bạn đã được gửi thành công. Chúng tôi sẽ xem xét và phản hồi sớm.
+                </div>
+                
+                <form id="feedbackForm" method="POST" action="https://formspree.io/f/mrevjwva">
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fa-solid fa-envelope"></i> Email của bạn *
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Nhập email của bạn"
+                            required
+                        >
+                        <div class="form-error" id="emailError">Vui lòng nhập email hợp lệ</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">
+                            <i class="fa-solid fa-pen-to-square"></i> Nội dung góp ý *
+                        </label>
+                        <textarea 
+                            id="content" 
+                            name="content" 
+                            placeholder="Chia sẻ góp ý, báo cáo vấn đề hoặc yêu cầu hỗ trợ của bạn..."
+                            required
+                        ></textarea>
+                        <div class="form-error" id="contentError">Vui lòng nhập nội dung góp ý</div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <i class="fa-solid fa-paper-plane"></i> Gửi Góp Ý
+                    </button>
+                </form>
+
+                <div style="margin-top: 20px; padding: 15px; background-color: #161d2b; border-radius: 6px; border-left: 4px solid var(--accent-orange);">
+                    <p style="font-size: 12px; color: #cbd5e1;">
+                        <strong>📝 Lưu ý:</strong> Góp ý của bạn sẽ được gửi trực tiếp tới email Admin: <strong style="color: var(--accent-orange);">namh38873oviet@gmail.com</strong>
+                    </p>
+                    <p style="font-size: 11px; color: var(--text-gray); margin-top: 8px;">
+                        Chúng tôi cam kết sẽ phản hồi và xử lý yêu cầu của bạn trong vòng 24-48 giờ. Cảm ơn đã góp ý và tin tưởng NAM HOÀNG DV! 🙏
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'all';
+
+        // Hàm cuộn trang mượt mà
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToBottom() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Hàm bật/tắt chế độ hiển thị 2 cột (Grid mode)
+        function toggleLayout() {
+            const productGrid = document.getElementById('productGrid');
+            const layoutBtn = document.getElementById('layoutBtn');
+            
+            productGrid.classList.toggle('grid-mode');
+            
+            if (productGrid.classList.contains('grid-mode')) {
+                layoutBtn.innerHTML = '<i class="fa-solid fa-list"></i>';
+                layoutBtn.classList.add('active');
+            } else {
+                layoutBtn.innerHTML = '<i class="fa-solid fa-table-cells-large"></i>';
+                layoutBtn.classList.remove('active');
+            }
+        }
+
+        function openMenu() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeMenu() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        function switchSection(sectionId) {
+            closeMenu();
+            const drawerItems = document.querySelectorAll('.drawer-item');
+            drawerItems.forEach(item => item.classList.remove('active'));
+            document.getElementById('menu-' + sectionId).classList.add('active');
+
+            const sections = document.querySelectorAll('.app-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById('section-' + sectionId).classList.add('active');
+            
+            scrollToTop();
+        }
+
+        function filterTab(tabName) {
+            currentTab = tabName;
+            document.getElementById('tab-all').classList.remove('active');
+            document.getElementById('tab-uudai').classList.remove('active');
+            document.getElementById('tab-kc').classList.remove('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            runSearchFilter();
+        }
+
+        const searchBox = document.getElementById('searchBox');
+        searchBox.addEventListener('input', runSearchFilter);
+
+        function runSearchFilter() {
+            const query = searchBox.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
+            let hasResults = false;
+
+            cards.forEach(card => {
+                const cardType = card.getAttribute('data-type');
+                const keywords = card.getAttribute('data-keywords');
+                const matchTab = (currentTab === 'all') || (cardType === currentTab);
+                const matchQuery = keywords.includes(query);
+
+                if (matchTab && matchQuery) {
+                    card.style.display = 'flex'; 
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('no-match').style.display = hasResults ? 'none' : 'block';
+        }
+
+        // XỬ LÝ FORM GỬI GÓP Ý
+        const feedbackForm = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const emailInput = document.getElementById('email');
+            const contentInput = document.getElementById('content');
+            const emailError = document.getElementById('emailError');
+            const contentError = document.getElementById('contentError');
+
+            // Reset lỗi
+            emailError.style.display = 'none';
+            contentError.style.display = 'none';
+
+            // Validate
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailInput.value.trim()) {
+                emailError.textContent = 'Vui lòng nhập email';
+                emailError.style.display = 'block';
+                isValid = false;
+            } else if (!emailRegex.test(emailInput.value)) {
+                emailError.textContent = 'Email không hợp lệ';
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            if (!contentInput.value.trim()) {
+                contentError.textContent = 'Vui lòng nhập nội dung góp ý';
+                contentError.style.display = 'block';
+                isValid = false;
+            } else if (contentInput.value.trim().length < 10) {
+                contentError.textContent = 'Nội dung góp ý phải có ít nhất 10 ký tự';
+                contentError.style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Disable nút gửi
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+
+                // Gửi form qua Formspree
+                fetch(feedbackForm.action, {
+                    method: 'POST',
+                    body: new FormData(feedbackForm),
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        // Hiển thị thông báo thành công
+                        successMessage.style.display = 'block';
+                        feedbackForm.reset();
+                        
+                        // Reset nút gửi
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Góp Ý';
+
+                        // Ẩn thông báo sau 5 giây
+                        setTimeout(() => {
+                            successMessage.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        alert('Có lỗi xảy ra. Vui lòng thử lại sau.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Góp Ý';
+                    }
+                }).catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra. Vui lòng thử lại sau.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Góp Ý';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
